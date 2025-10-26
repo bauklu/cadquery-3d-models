@@ -58,6 +58,36 @@
     )
     show_object(solid)
 
+##  Setup Notes (kept here for future use)
+
+### Installing Miniforge (recommended lightweight conda)
+    If conda is not installed, you can set up **Miniforge** — a minimal, open-source conda distribution
+
+        # Download Miniforge installer (macOS example)
+            curl -L -o Miniforge3.sh "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+
+        # Run the installer
+            Miniforge3.sh -b -p $HOME/miniforge3
+
+        # Activate conda
+            source $HOME/miniforge3/bin/activate
+
+###  Environment setup
+        Create and activate a new conda environment:
+            conda create -n cq python=3.11
+            conda activate cq
+
+###  Install dependencies
+
+    Install CadQuery and CQ-Editor:
+        conda install -c conda-forge -c cadquery cadquery cq-editor
+
+    Verify installation
+        Check that CadQuery is installed and working:
+            python -c "import cadquery as cq; print(cq.Workplane('XY').box(1,2,3))"
+        If everything is fine, open CQ-Editor with:
+            cq-editor
+
 ##  Visualization
     Each model was rendered and exported to PNG in isometric view using CQ-Editor
 
